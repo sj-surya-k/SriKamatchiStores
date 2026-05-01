@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sri Kamatchi Stores</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #d2b48c, #ffd700); /* teak brown + yellow */
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 30px;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      margin: 15px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    header img {
+      height: 60px;
+      margin-right: 15px;
+    }
+
+    header h1 {
+      color: #4b2e2e;
+      font-size: 28px;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4b2e2e;
+      font-weight: bold;
+      padding: 10px 16px;
+      border-radius: 12px;
+      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.25);
+      transition: 0.3s;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: rgba(255, 215, 0, 0.7);
+      color: #000;
+      transform: scale(1.1);
+    }
+
+    .section {
+      display: none;
+      margin: 30px;
+      padding: 25px;
+      backdrop-filter: blur(10px);
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 16px;
+      color: #4b2e2e;
+      box-shadow: 0 4px 25px rgba(0,0,0,0.2);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .active {
+      display: block;
+    }
+
+    /* Product grid styling */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+      margin-top: 20px;
+    }
+
+    .product-card {
+      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 16px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .product-card img {
+      max-width: 100%;
+      border-radius: 12px;
+      margin-bottom: 10px;
+    }
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+    }
+
+    .product-card:hover {
+      transform: translateY(-8px);
+      background: rgba(255, 215, 0, 0.5);
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.3);
+      backdrop-filter: blur(6px);
+      color: #4b2e2e;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      background: #ffd700;
+      color: #000;
+    }
+    .social-links {
+  margin-top: 15px;
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  backdrop-filter: blur(6px);
+  background: rgba(255,255,255,0.3);
+  padding: 5px;
+  transition: 0.3s;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.social-icon:hover {
+  transform: scale(1.2);
+  background: #ffd700; /* yellow glow */
+}
+
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      border-radius: 12px;
+      margin: 20px;
+      color: #4b2e2e;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="display:flex; align-items:center;">
+      <img src="logo.png" alt="Sri Kamatchi Logo">
+      <h1>Sri Kamatchi Stores</h1>
+    </div>
+    <nav>
+      <a onclick="showSection('home')">Home</a>
+      <a onclick="showSection('products')">Products</a>
+      <a onclick="showSection('tailoring')">Tailoring</a>
+      <a onclick="showSection('contact')">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Sections -->
+  <div id="home" class="section active">
+    <img src="SRI KAMATCHI STORES - Chennai Shop TOP.jpg" alt="Sri Kamatchi Banner" style="max-width:100%; border-radius:16px; box-shadow:0 4px 20px rgba(0,0,0,0.3);">
+  </div>
+
+  <div id="products" class="section">
+    <h2>Our Products</h2>
+    <div class="product-grid">
+      <div class="product-card">
+        <img src="rice.jpg" alt="Rice">
+        <h3>Rice</h3>
+        <p>₹60/kg</p>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="milk.jpg" alt="Milk">
+        <h3>Milk</h3>
+        <p>₹30/1/2litre</p>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="icecream.png" alt="Kwality Walls Ice Cream">
+        <h3>Kwality Walls Ice Cream</h3>
+        <p>Starting ₹10</p>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+      <div class="product-card">
+        <img src="stationery.png" alt="Stationery">
+        <h3>Stationery Items</h3>
+        <p>Starting ₹10</p>
+        <a href="#" class="btn">Add to Cart</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="tailoring" class="section">
+    <div class="product-card">
+      <img src="ch.png" alt="Tailoring Services">
+      <h3>Chuidithar Stitching</h3>
+      <p>Custom stitching services for all your needs.</p>
+      <p>per set ₹550</p>
+    </div>
+    <div class="product-card">
+      <img src="bl.png" alt="Tailoring Services">
+      <h3>Saree Blouse Stitching</h3>
+      <p>Custom stitching services for all your needs.</p>
+      <p>varies by design</p>
+    </div>
+    <div class="product-card">
+      <img src="n.png" alt="Tailoring Services">
+      <h3>Nighties for Women/girls</h3>
+      <p>Custom stitching services for all your needs.</p>
+      <p>per piece ₹200 to ₹500</p>
+    </div>
+    <h2>Tailoring Services</h2>
+    <p>Custom stitching, alterations, and design services available at our store.</p>
+  </div>
+
+  <div id="contact" class="section">
+    <div class="product-card">
+      <img src="pb.png" alt="Tailoring Services">
+      
+    </div>
+    <h2>Contact Us</h2>
+    <p>📞 9994743039, 9361409169<br>
+       📍 58th Block, Manali New Town<br>
+       ⏰ Open: 6 AM – 10 PM Daily</p>
+  </div>
+   <div class="social-links">
+    <a href="https://wa.me/9994743039" target="_blank">
+      <img src="whatsapp-logo.png" alt="WhatsApp" class="social-icon">
+    </a>
+    <a href="https://instagram.com/srikamatchistore_mnt" target="_blank">
+      <img src="instagram.png" alt="Instagram" class="social-icon">
+    </a>
+  </div>
+</div>
+
+  <footer>
+    © 2026 Sri Kamatchi Stores. All Rights Reserved.
+  </footer>
+
+  <script>
+    function showSection(sectionId) {
+      document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(sectionId).classList.add('active');
+    }
+  </script>
+</body>
+</html>
